@@ -1,0 +1,41 @@
+import pytest
+import allure
+import time
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+
+
+@pytest.fixture(scope="function")
+def browser():
+    options = webdriver.ChromeOptions()
+    options.add_argument("--headless")
+    options.add_argument("--window-size=1920,1080")
+
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    driver.implicitly_wait(15)  # Увеличили ожидание до 15 секунд
+    yield driver
+    driver.quit()
+
+
+# Фикстура для задержки API-тестов (чтобы не ловить 429)
+@pytest.fixture(autouse=True)
+def slow_down_tests(request):
+    if "test_api" in request.node.nodeid:
+        time.sleep(1)
+
+
+# Хук для скриншотов при падении UI-тестов
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when == "call" and report.failed:
+        if "browser" in item.fixturenames:
+            browser = item.funcargs["browser"]
+            try:
+                screenshot = browser.get_screenshot_as_png()
+                allure.attach(screenshot, name="screenshot", attachment_type=allure.attachment_type.PNG)
+            except Exception:
+                pass
