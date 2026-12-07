@@ -4,6 +4,7 @@ import time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
+from api_wrapper import ApiClient
 
 
 @pytest.fixture(scope="function")
@@ -39,3 +40,7 @@ def pytest_runtest_makereport(item, call):
                 allure.attach(screenshot, name="screenshot", attachment_type=allure.attachment_type.PNG)
             except Exception:
                 pass
+
+@pytest.fixture(scope="session")
+def api_client():
+    return ApiClient("https://jsonplaceholder.typicode.com")
