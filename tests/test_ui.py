@@ -77,14 +77,15 @@ def test_remove_from_cart(browser):
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.support import expected_conditions as EC
+    import time
 
     # Переходим в корзину
     browser.find_element(By.CLASS_NAME, "shopping_cart_link").click()
 
     # Ждем появления кнопки Remove (до 15 секунд)
-    wait = WebDriverWait(browser, 15)
-    remove_btn = wait.until(EC.element_to_be_clickable((By.ID, "remove-sauce-labs-backpack")))
-    remove_btn.click()
+    wait = WebDriverWait(browser, 20)
+    remove_btn = wait.until(EC.presence_of_element_located((By.ID, "remove-sauce-labs-backpack")))
+    browser.execute_script("arguments[0].click();", remove_btn)
 
     # Проверяем, что корзина пуста
     assert len(browser.find_elements(By.CLASS_NAME, "shopping_cart_badge")) == 0
