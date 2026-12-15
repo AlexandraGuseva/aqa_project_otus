@@ -37,7 +37,9 @@ pipeline {
     post {
         always {
             sh 'chmod -R 777 allure-results || true'
-            allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
+            sh 'rm -rf ALLURE-RESULTS || true'
+            sh 'mv allure-results ALLURE-RESULTS || true'
+            allure includeProperties: false, jdk: '', results: [[path: 'ALLURE-RESULTS']]
         }
     }
 }
