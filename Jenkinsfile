@@ -28,9 +28,8 @@ pipeline {
                     --name aqa_tests_container \
                     aqa_project_tests
                 """
-        // Копируем результаты из контейнера на хост
+
                 sh 'docker cp aqa_tests_container:/app/allure-results/. allure-results/ || true'
-        // Удаляем контейнер
                 sh 'docker rm -f aqa_tests_container || true'
             }
         }
@@ -39,9 +38,7 @@ pipeline {
     post {
         always {
             sh 'chmod -R 777 allure-results || true'
-            sh 'rm -rf ALLURE-RESULTS || true'
-            sh 'mv allure-results ALLURE-RESULTS || true'
-            allure includeProperties: false, jdk: '', results: [[path: 'ALLURE-RESULTS']]
+            allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
         }
     }
 }
