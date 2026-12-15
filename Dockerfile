@@ -35,4 +35,4 @@ RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r re
 COPY . .
 
 # Запускаем тесты
-CMD ["pytest", "tests/", "-v", "-n", "auto", "--alluredir=./allure-results", "--reruns", "2"]
+CMD ["pytest", "tests/", "-v", "--alluredir=./allure-results", "--reruns", "2"]
