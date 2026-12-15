@@ -16,6 +16,7 @@ pipeline {
 
         stage('Run Tests') {
             steps {
+                sh 'docker rm -f aqa_tests_container || true'
                 sh 'rm -rf allure-results'
                 sh 'mkdir -p allure-results'
                 sh 'chmod 777 allure-results'
@@ -38,6 +39,7 @@ pipeline {
     post {
         always {
             sh 'chmod -R 777 allure-results || true'
+            sh 'rm -rf ALLURE-RESULTS || true'
             sh 'mv allure-results ALLURE-RESULTS || true'
             allure includeProperties: false, jdk: '', results: [[path: 'ALLURE-RESULTS']]
         }
