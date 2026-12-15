@@ -11,6 +11,9 @@ from api_wrapper import ApiClient
 def browser():
     options = webdriver.ChromeOptions()
     options.add_argument("--headless")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
 
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
@@ -44,3 +47,15 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture(scope="session")
 def api_client():
     return ApiClient("https://jsonplaceholder.typicode.com")
+
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers", "no_rerun: mark test to skip rerun on failure"
+    )
+
+def pytest_runtest_protocol(item, nextitem):
+    # Если у теста есть маркер no_rerun — отключаем rerun для него
+    if "no_rerun" in item.keywords:
+        # Принудительно запускаем один раз без повторов
+        item.config.option.reruns = 0
+    return None
