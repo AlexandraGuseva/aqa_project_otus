@@ -16,18 +16,21 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                // Очищаем старую папку и создаем новую
                 sh 'rm -rf allure-results'
                 sh 'mkdir -p allure-results'
                 sh 'chmod 777 allure-results'
 
-                // Запускаем контейнер от root, чтобы он мог писать в папку
                 sh """
-                    docker run --rm \
+                    docker run \
                     -u root \
                     -v "\$(pwd)/allure-results:/app/allure-results" \
+                    --name aqa_tests_container \
                     aqa_project_tests
                 """
+        // Копируем результаты из контейнера на хост
+                sh 'docker cp aqa_tests_container:/app/allure-results/. allure-results/ || true'
+        // Удаляем контейнер
+                sh 'docker rm -f aqa_tests_container || true'
             }
         }
     }
