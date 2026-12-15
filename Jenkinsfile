@@ -37,10 +37,9 @@ pipeline {
 
     post {
         always {
-            // Даем права на чтение файлов для Jenkins
             sh 'chmod -R 777 allure-results || true'
-            // Генерируем отчет Allure
-            allure includeProperties: false, jdk: '', results: [[path: 'allure-results']]
+            sh 'mv allure-results ALLURE-RESULTS || true'
+            allure includeProperties: false, jdk: '', results: [[path: 'ALLURE-RESULTS']]
         }
     }
 }
