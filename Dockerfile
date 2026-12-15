@@ -2,7 +2,6 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Устанавливаем Chromium и зависимости
 RUN apt-get update && apt-get install -y \
     wget \
     gnupg \
@@ -27,12 +26,9 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-# Устанавливаем Python-зависимости
 COPY requirements.txt .
 RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
 
-# Копируем проект
 COPY . .
 
-# Запускаем тесты
-CMD ["pytest", "tests/", "-v", "--alluredir=./allure-results", "--reruns", "2"]
+ENTRYPOINT ["pytest", "tests/", "-v", "--alluredir=/app/allure-results", "--reruns", "2"]

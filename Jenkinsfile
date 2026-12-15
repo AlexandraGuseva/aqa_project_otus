@@ -29,7 +29,6 @@ pipeline {
                     aqa_project_tests
                 """
 
-                sh 'docker cp aqa_tests_container:/app/allure-results/. allure-results/'
                 sh 'docker rm -f aqa_tests_container || true'
             }
         }
