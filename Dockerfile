@@ -31,4 +31,4 @@ RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r re
 
 COPY . .
 
-ENTRYPOINT ["pytest", "tests/", "-v", "--alluredir=/app/allure-results", "--reruns", "2"]
+ENTRYPOINT ["pytest", "tests/", "-v", "--alluredir=/app/allure-results"]
